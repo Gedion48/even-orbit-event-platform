@@ -1,0 +1,122 @@
+/* MUST BE FIRST — Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;500;600;700&display=swap');
+
+/* Tailwind v4 import */
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-label: 'Sora', sans-serif;
+
+  /* Dark mode base */
+  --color-background: #0B0E12;
+  --color-surface: #12161E;
+  --color-surface-elevated: #1A1F27;
+  
+  /* Neon accents */
+  --color-neon-cyan: #3AAFFF;
+  --color-neon-purple: #A25CFF;
+  --color-neon-pink: #FF006E;
+  --color-neon-lime: #39FF14;
+  
+  /* Text colors */
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #A0A0A0;
+  --color-text-muted: #707070;
+  
+  /* Borders & accents */
+  --color-border: #2A2F3A;
+  --color-border-light: #383D48;
+  
+  /* Radius */
+  --radius: 0.5rem;
+}
+
+* {
+  @apply transition-colors;
+}
+
+html {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+label, .label {
+  font-family: var(--font-label);
+}
+
+/* Glassmorphism effect */
+.glass {
+  background: rgba(18, 22, 30, 0.5);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(58, 175, 255, 0.1);
+}
+
+.glass-dark {
+  background: rgba(11, 14, 18, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(58, 175, 255, 0.05);
+}
+
+/* Neon glow effects */
+.neon-glow-cyan {
+  box-shadow: 0 0 20px rgba(58, 175, 255, 0.3), inset 0 0 20px rgba(58, 175, 255, 0.1);
+}
+
+.neon-glow-purple {
+  box-shadow: 0 0 20px rgba(162, 92, 255, 0.3), inset 0 0 20px rgba(162, 92, 255, 0.1);
+}
+
+.neon-text-cyan {
+  color: var(--color-neon-cyan);
+  text-shadow: 0 0 10px rgba(58, 175, 255, 0.5);
+}
+
+.neon-text-purple {
+  color: var(--color-neon-purple);
+  text-shadow: 0 0 10px rgba(162, 92, 255, 0.5);
+}
+
+/* Smooth animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(58, 175, 255, 0.3), inset 0 0 20px rgba(58, 175, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(58, 175, 255, 0.5), inset 0 0 30px rgba(58, 175, 255, 0.2);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
